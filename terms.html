@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service · Ember Apron Atelier</title>
+  <!-- same typography + fresh palette -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,600;6..72,700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #fbf7f0;
+      color: #2a281f;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+      padding: 0 1rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 0.5rem;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Newsreader', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: 2rem;
+      margin: 2.8rem 0 1.2rem;
+      border-bottom: 2px solid #dccfc0;
+      padding-bottom: 0.4rem;
+    }
+    h3 {
+      font-size: 1.5rem;
+      margin: 2rem 0 0.8rem;
+      font-weight: 600;
+    }
+    p {
+      margin-bottom: 1.2rem;
+      max-width: 70ch;
+    }
+    a {
+      color: #8f5e3a;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dotted #cbb59e;
+    }
+    a:hover {
+      color: #4d3220;
+      border-bottom: 2px solid #4d3220;
+    }
+    .site-header {
+      padding: 2rem 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid #e3d5c6;
+    }
+    .brand {
+      font-family: 'Newsreader', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #3f2c1b;
+    }
+    .brand span {
+      background: #dccfc0;
+      padding: 0.1rem 0.6rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      margin-left: 0.6rem;
+      color: #2a281f;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      border-bottom: none;
+      color: #3f2c1b;
+    }
+    .nav-links a:hover {
+      border-bottom: 2px solid #8f5e3a;
+    }
+    .terms-hero {
+      padding: 2rem 0 1rem;
+    }
+    .terms-hero h1 {
+      font-size: 3.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .terms-hero p {
+      font-size: 1.1rem;
+      color: #3d352a;
+    }
+    .terms-block {
+      background: #fffcf7;
+      border-radius: 40px;
+      padding: 2rem 2.5rem;
+      border: 1px solid #ece3d8;
+      margin: 1.5rem 0 2.5rem;
+    }
+    .terms-block h2 {
+      margin-top: 1.8rem;
+      border-bottom: none;
+      font-size: 1.8rem;
+    }
+    .terms-block h2:first-of-type {
+      margin-top: 0;
+    }
+    .terms-block ul {
+      margin: 0.8rem 0 1.5rem 1.8rem;
+      max-width: 70ch;
+    }
+    .terms-block li {
+      margin-bottom: 0.4rem;
+    }
+    .footer {
+      border-top: 2px solid #e3d5c6;
+      padding: 2rem 0;
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #3d352a;
+    }
+    .footer a {
+      border-bottom: none;
+      margin: 0 0.6rem;
+    }
+    .newsletter {
+      background: #fffcf7;
+      border-radius: 40px;
+      padding: 2rem 2.5rem;
+      border: 1px solid #ece3d8;
+      margin: 3rem 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .newsletter div {
+      flex: 2 1 260px;
+    }
+    .newsletter h2 {
+      margin: 0;
+      border-bottom: none;
+      font-size: 1.8rem;
+    }
+    .newsletter p {
+      margin: 0.2rem 0 0;
+      font-size: 0.95rem;
+      color: #4d3f2e;
+    }
+    .newsletter form {
+      display: flex;
+      flex: 1 1 260px;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+    .newsletter input {
+      flex: 1;
+      padding: 0.7rem 1rem;
+      border: 1px solid #dccfc0;
+      border-radius: 60px;
+      background: #fbf7f0;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      min-width: 140px;
+    }
+    .newsletter button {
+      background: #3f2c1b;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .newsletter button:hover {
+      background: #5f412a;
+    }
+    @media (max-width: 700px) {
+      .site-header { flex-direction: column; gap: 0.6rem; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+      .brand { font-size: 1.8rem; }
+      h1 { font-size: 2.4rem; }
+      .terms-block { padding: 1.5rem; }
+      .newsletter { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header (identical to about/home) -->
+  <header class="site-header">
+    <div class="brand">Ember Apron <span>Atelier</span></div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html" style="border-bottom: 2px solid #8f5e3a;">Terms Of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+    </div>
+  </header>
+
+  <!-- terms hero -->
+  <section class="terms-hero">
+    <h1>terms of service</h1>
+    <p>Welcome to Ember Apron Atelier. By using our site, you agree to the following terms. They’re written to protect both you and our community — and to keep the kitchen a welcoming place.</p>
+  </section>
+
+  <!-- main terms content -->
+  <div class="terms-block">
+    <h2>1. acceptance of terms</h2>
+    <p>By accessing or using emberapron.com (the “Site”), you agree to be bound by these Terms of Service and all applicable laws and regulations. If you do not agree with any part of these terms, please do not use our Site.</p>
+
+    <h2>2. use of content</h2>
+    <p>All recipes, articles, photographs, and other content on this Site are the intellectual property of Ember Apron Atelier unless otherwise noted. You may:</p>
+    <ul>
+      <li>Print or save recipes for personal, non‑commercial use.</li>
+      <li>Share links to our content with proper attribution.</li>
+      <li>Adapt recipes for your own kitchen — we encourage experimentation!</li>
+    </ul>
+    <p>You may <strong>not</strong> republish, sell, or distribute our content without prior written permission. For media or commercial inquiries, please <a href="contact.html">contact us</a>.</p>
+
+    <h2>3. user contributions</h2>
+    <p>We love hearing from our community. When you submit comments, recipe variations, or guest posts, you grant Ember Apron Atelier a non‑exclusive, royalty‑free, perpetual license to publish, edit, and promote that content on our Site and social channels. We will always credit you by name.</p>
+
+    <h2>4. accuracy and reliability</h2>
+    <p>We test every recipe rigorously, but cooking is an art — results may vary based on ingredients, equipment, and environment. We provide guidance in good faith, but we cannot guarantee that every dish will turn out exactly as described. Please use your own judgment when cooking.</p>
+
+    <h2>5. external links</h2>
+    <p>Our Site may link to third‑party websites (e.g., mills, bookshops, ingredient suppliers). These links are provided for convenience; we do not endorse or assume responsibility for the content or practices of any external site.</p>
+
+    <h2>6. privacy & data</h2>
+    <p>Your privacy matters to us. Please review our <a href="privacy.html">Privacy Policy</a> and <a href="cookies.html">Cookies Policy</a> to understand how we handle your information. By using the Site, you consent to our data practices as described.</p>
+
+    <h2>7. disclaimer of warranties</h2>
+    <p>The Site and all content are provided “as is” without warranties of any kind, either express or implied. We do not warrant that the Site will be uninterrupted or error‑free, nor that any results from using the Site will meet your expectations.</p>
+
+    <h2>8. limitation of liability</h2>
+    <p>To the fullest extent permitted by law, Ember Apron Atelier shall not be liable for any direct, indirect, incidental, or consequential damages arising from your use of the Site or any content therein — including, but not limited to, kitchen mishaps, allergic reactions, or ingredient substitutions.</p>
+
+    <h2>9. changes to terms</h2>
+    <p>We may update these Terms of Service from time to time. The “Last Updated” date at the bottom of this page indicates when changes were last made. Continued use of the Site after any modifications constitutes your acceptance of the new terms.</p>
+
+    <h2>10. governing law</h2>
+    <p>These terms are governed by the laws of the state of Oregon, USA, without regard to its conflict of law provisions. Any disputes shall be resolved in the state or federal courts located in Oregon.</p>
+
+    <h2>11. contact</h2>
+    <p>If you have questions about these terms, please reach out via our <a href="contact.html">contact page</a>. We’re happy to clarify.</p>
+    <p style="margin-top: 1.5rem; font-style: italic; color: #5f4e3a;">Last updated: 29 June 2026</p>
+  </div>
+
+  <!-- newsletter (same as homepage) -->
+  <div class="newsletter">
+    <div>
+      <h2>the atelier letter</h2>
+      <p>weekly recipes, technique notes, and pantry wisdom. no spam.</p>
+    </div>
+    <form>
+      <input type="email" placeholder="your email" aria-label="email">
+      <button>subscribe</button>
+    </form>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div>© 2026 Ember Apron Atelier · recipe authority</div>
+    <div>
+      <a href="about.html">about</a>
+      <a href="contact.html">contact</a>
+      <a href="privacy.html">privacy</a>
+      <a href="index.html">archive</a>
+    </div>
+  </footer>
+
+</div><!-- container -->
+</body>
+</html>

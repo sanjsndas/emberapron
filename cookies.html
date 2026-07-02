@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookies · Ember Apron Atelier</title>
+  <!-- unique typography: serif + sans-serif pairing, fresh palette -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,600;6..72,700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #fbf7f0;  /* warm natural base */
+      color: #2a281f;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+      padding: 0 1rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 0.5rem;
+    }
+    /* unique spacing system */
+    h1, h2, h3, h4 {
+      font-family: 'Newsreader', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: 2rem;
+      margin: 2.8rem 0 1.2rem;
+      border-bottom: 2px solid #dccfc0;
+      padding-bottom: 0.4rem;
+    }
+    h3 {
+      font-size: 1.5rem;
+      margin: 2rem 0 0.8rem;
+      font-weight: 600;
+    }
+    p {
+      margin-bottom: 1.2rem;
+      max-width: 70ch;
+    }
+    a {
+      color: #8f5e3a;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dotted #cbb59e;
+    }
+    a:hover {
+      color: #4d3220;
+      border-bottom: 2px solid #4d3220;
+    }
+    /* header / nav */
+    .site-header {
+      padding: 2rem 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid #e3d5c6;
+    }
+    .brand {
+      font-family: 'Newsreader', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #3f2c1b;
+    }
+    .brand span {
+      background: #dccfc0;
+      padding: 0.1rem 0.6rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      margin-left: 0.6rem;
+      color: #2a281f;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      border-bottom: none;
+      color: #3f2c1b;
+    }
+    .nav-links a:hover {
+      border-bottom: 2px solid #8f5e3a;
+    }
+
+    /* privacy hero */
+    .privacy-hero {
+      padding: 2.8rem 0 1.5rem;
+    }
+    .privacy-hero h1 {
+      font-size: 3.2rem;
+      margin-bottom: 0.6rem;
+    }
+    .privacy-hero p {
+      font-size: 1.15rem;
+      color: #3d352a;
+      max-width: 65ch;
+    }
+    .badge {
+      background: #ede6dc;
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: inline-block;
+      margin-bottom: 1rem;
+      color: #3f2c1b;
+    }
+
+    /* content card */
+    .privacy-card {
+      background: #fffcf7;
+      border-radius: 40px;
+      padding: 2.5rem 2.8rem;
+      margin: 2rem 0 3rem;
+      border: 1px solid #ece3d8;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.02);
+    }
+    .privacy-card h2 {
+      margin-top: 0.8rem;
+      border-bottom: 2px solid #dccfc0;
+      padding-bottom: 0.3rem;
+    }
+    .privacy-card h2:first-of-type {
+      margin-top: 0;
+    }
+    .privacy-card ul, .privacy-card ol {
+      margin: 0.5rem 0 1.5rem 1.8rem;
+      color: #2a281f;
+    }
+    .privacy-card li {
+      margin-bottom: 0.5rem;
+    }
+    .privacy-card .highlight {
+      background: #f5eee7;
+      padding: 0.1rem 0.4rem;
+      border-radius: 12px;
+      font-weight: 500;
+    }
+    .cookie-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0 2rem;
+      font-size: 0.95rem;
+    }
+    .cookie-table th {
+      text-align: left;
+      background: #ede6dc;
+      padding: 0.6rem 0.8rem;
+      font-weight: 600;
+      border-radius: 20px 20px 0 0;
+    }
+    .cookie-table td {
+      padding: 0.6rem 0.8rem;
+      border-bottom: 1px solid #e3d5c6;
+    }
+    .cookie-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* footer */
+    .footer {
+      border-top: 2px solid #e3d5c6;
+      padding: 2rem 0;
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #3d352a;
+    }
+    .footer a {
+      border-bottom: none;
+      margin: 0 0.6rem;
+    }
+
+    @media (max-width: 700px) {
+      .site-header { flex-direction: column; gap: 0.6rem; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+      .brand { font-size: 1.8rem; }
+      h1 { font-size: 2.4rem; }
+      .privacy-card { padding: 1.8rem; }
+      .cookie-table { font-size: 0.85rem; }
+      .cookie-table th, .cookie-table td { padding: 0.4rem 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header identical to index / privacy -->
+  <header class="site-header">
+    <div class="brand">Ember Apron <span>Atelier</span></div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+    </div>
+  </header>
+
+  <!-- cookies hero -->
+  <section class="privacy-hero">
+    <span class="badge">🍪 updated 26 June 2026</span>
+    <h1>cookies policy</h1>
+    <p>Ember Apron Atelier uses minimal, transparent cookies to remember your preferences and understand how you interact with our recipe archive. This page explains what we use and how you can manage them.</p>
+  </section>
+
+  <!-- main cookies content -->
+  <div class="privacy-card">
+    <h2>what are cookies?</h2>
+    <p>Cookies are small text files placed on your device when you visit a website. They help us remember your settings, improve site performance, and gather anonymous usage data. We use only first‑party cookies — nothing is shared with third‑party advertisers.</p>
+
+    <h2>how we use cookies</h2>
+    <p>Our cookie usage is limited and focused on enhancing your experience. We never use cookies for profiling or targeted advertising.</p>
+    <ul>
+      <li><span class="highlight">Session preferences</span> — remember your language or region preferences during your visit.</li>
+      <li><span class="highlight">Analytics</span> — collect anonymous data about which pages are most visited, so we can improve our content.</li>
+      <li><span class="highlight">Consent</span> — store your cookie consent choice so we don’t ask again each time.</li>
+    </ul>
+
+    <h2>cookies we use</h2>
+    <table class="cookie-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Purpose</th>
+          <th>Duration</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>ea_session</code></td>
+          <td>Maintains session state (e.g., language preference)</td>
+          <td>session</td>
+        </tr>
+        <tr>
+          <td><code>ea_consent</code></td>
+          <td>Stores your cookie consent preference</td>
+          <td>1 year</td>
+        </tr>
+        <tr>
+          <td><code>_ga</code> (first-party analytics)</td>
+          <td>Anonymous pageview tracking (aggregated)</td>
+          <td>2 years</td>
+        </tr>
+        <tr>
+          <td><code>_gid</code> (first-party analytics)</td>
+          <td>Distinguishes unique users (aggregated)</td>
+          <td>24 hours</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size: 0.9rem; color: #6b5a48;">These cookies are set by our own domain and are not used for cross‑site tracking.</p>
+
+    <h2>managing your cookies</h2>
+    <p>You can control and delete cookies through your browser settings. Most browsers allow you to block all cookies or to receive a warning before a cookie is stored. However, blocking session cookies may affect your experience (e.g., language preferences may reset).</p>
+    <ul>
+      <li><strong>Chrome:</strong> Settings → Privacy and security → Cookies and other site data</li>
+      <li><strong>Firefox:</strong> Options → Privacy & Security → Cookies and Site Data</li>
+      <li><strong>Safari:</strong> Preferences → Privacy → Manage Website Data</li>
+      <li><strong>Edge:</strong> Settings → Cookies and site permissions → Cookies and site data</li>
+    </ul>
+    <p>For more details on how we handle personal data, please see our <a href="privacy.html">Privacy Policy</a>.</p>
+
+    <h2>changes to this policy</h2>
+    <p>We may update this Cookies Policy from time to time. The current version will always be posted on this page with the revision date. Please check back occasionally for any changes.</p>
+
+    <h2>contact us</h2>
+    <p>If you have any questions about our use of cookies, please reach out:</p>
+    <ul>
+      <li>Email: <a href="mailto:privacy@emberapron.com">privacy@emberapron.com</a></li>
+      <li>Post: Ember Apron Atelier, 42 Cook’s Lane, Bristol, UK</li>
+    </ul>
+    <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #6b5a48;">Last revised: 26 June 2026</p>
+  </div>
+
+  <!-- footer identical to index -->
+  <footer class="footer">
+    <div>© 2026 Ember Apron Atelier · recipe authority</div>
+    <div>
+      <a href="about.html">about</a>
+      <a href="contact.html">contact</a>
+      <a href="privacy.html">privacy</a>
+      <a href="#">archive</a>
+    </div>
+  </footer>
+
+</div><!-- container -->
+</body>
+</html>

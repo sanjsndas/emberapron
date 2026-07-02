@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ember Apron Atelier · recipe authority</title>
+  <!-- unique typography: serif + sans-serif pairing, fresh palette -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,600;6..72,700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #fbf7f0;  /* warm natural base */
+      color: #2a281f;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+      padding: 0 1rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 0.5rem;
+    }
+    /* unique spacing system */
+    h1, h2, h3, h4 {
+      font-family: 'Newsreader', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: 2rem;
+      margin: 2.8rem 0 1.2rem;
+      border-bottom: 2px solid #dccfc0;
+      padding-bottom: 0.4rem;
+    }
+    h3 {
+      font-size: 1.5rem;
+      margin: 2rem 0 0.8rem;
+      font-weight: 600;
+    }
+    p {
+      margin-bottom: 1.2rem;
+      max-width: 70ch;
+    }
+    a {
+      color: #8f5e3a;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dotted #cbb59e;
+    }
+    a:hover {
+      color: #4d3220;
+      border-bottom: 2px solid #4d3220;
+    }
+    /* header / nav */
+    .site-header {
+      padding: 2rem 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid #e3d5c6;
+    }
+    .brand {
+      font-family: 'Newsreader', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #3f2c1b;
+    }
+    .brand span {
+      background: #dccfc0;
+      padding: 0.1rem 0.6rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      margin-left: 0.6rem;
+      color: #2a281f;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      border-bottom: none;
+      color: #3f2c1b;
+    }
+    .nav-links a:hover {
+      border-bottom: 2px solid #8f5e3a;
+    }
+
+    /* hero — content dense, minimal image */
+    .hero {
+      padding: 2.8rem 0 1.8rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .hero-content h1 {
+      font-size: 3.4rem;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .hero-content p {
+      font-size: 1.15rem;
+      color: #3d352a;
+      max-width: 60ch;
+    }
+    .hero-meta {
+      margin-top: 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem 2rem;
+    }
+    .hero-meta span {
+      background: #ede6dc;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #3f2c1b;
+    }
+    .hero-image {
+      background: #dccfc0;
+      border-radius: 20px;
+      min-height: 200px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300"><rect width="400" height="300" fill="%23dccfc0"/><circle cx="200" cy="130" r="70" fill="%23b7a38e" opacity="0.3"/><circle cx="150" cy="110" r="35" fill="%23947d64" opacity="0.2"/><circle cx="260" cy="140" r="45" fill="%23947d64" opacity="0.2"/><path d="M80 240 L320 240 L280 200 L120 200 L80 240" fill="%23a58f78" opacity="0.4"/></svg>');
+      background-size: cover;
+      background-position: center;
+      border-radius: 30px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+    }
+
+    /* cards + grids */
+    .section-title {
+      margin: 3.5rem 0 1.5rem;
+      font-size: 2rem;
+      font-weight: 600;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .card {
+      background: #fffcf7;
+      padding: 1.8rem 1.8rem 1.2rem;
+      border-radius: 28px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.02), 0 1px 3px rgba(0,0,0,0.03);
+      transition: all 0.15s ease;
+      border: 1px solid #ece3d8;
+    }
+    .card:hover {
+      border-color: #cbb59e;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+    }
+    .card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.4rem;
+    }
+    .card p {
+      font-size: 0.95rem;
+      color: #3d352a;
+    }
+    .card .tag {
+      display: inline-block;
+      background: #eae0d3;
+      padding: 0.2rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #3f2c1b;
+      margin-bottom: 0.8rem;
+    }
+    .card .read-more {
+      margin-top: 1rem;
+      display: inline-block;
+      font-weight: 600;
+      border-bottom: 2px solid #8f5e3a;
+    }
+
+    /* category pills */
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.2rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .category-pills a {
+      background: #ede6dc;
+      padding: 0.4rem 1.6rem;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-bottom: none;
+      color: #3f2c1b;
+    }
+    .category-pills a:hover {
+      background: #dccfc0;
+      border-bottom: none;
+    }
+
+    /* featured article with image */
+    .featured-wrap {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 2.5rem;
+      background: #fffcf7;
+      border-radius: 40px;
+      padding: 2rem 2rem 2rem 2.5rem;
+      margin: 2rem 0 3rem;
+      border: 1px solid #ece3d8;
+    }
+    .featured-text h2 {
+      margin-top: 0;
+      border-bottom: none;
+      font-size: 2.2rem;
+    }
+    .featured-text .meta {
+      font-size: 0.9rem;
+      color: #6b5a48;
+      margin-bottom: 0.8rem;
+    }
+    .featured-image {
+      background: #dccfc0;
+      border-radius: 28px;
+      min-height: 180px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" width="300" height="220"><rect width="300" height="220" fill="%23dccfc0"/><circle cx="150" cy="100" r="60" fill="%23b7a38e" opacity="0.3"/><circle cx="110" cy="80" r="25" fill="%23947d64" opacity="0.2"/><circle cx="200" cy="110" r="40" fill="%23947d64" opacity="0.2"/></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* list / resource */
+    .resource-list {
+      columns: 2 240px;
+      column-gap: 2.5rem;
+      margin: 1.5rem 0;
+    }
+    .resource-list li {
+      list-style: none;
+      margin-bottom: 0.8rem;
+      padding-left: 0.5rem;
+      border-left: 3px solid #dccfc0;
+      padding-left: 1rem;
+    }
+
+    /* table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 2rem 0;
+      background: #fffcf7;
+      border-radius: 30px;
+      padding: 0.5rem 1.5rem 1.5rem;
+      border: 1px solid #ece3d8;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    th {
+      text-align: left;
+      padding: 1rem 0.5rem 0.5rem 0;
+      font-weight: 600;
+      border-bottom: 2px solid #dccfc0;
+      font-family: 'Newsreader', serif;
+    }
+    td {
+      padding: 0.8rem 0.5rem 0.8rem 0;
+      border-bottom: 1px solid #ede6dc;
+    }
+
+    /* FAQ */
+    .faq-item {
+      border-bottom: 1px solid #e3d5c6;
+      padding: 1.5rem 0;
+    }
+    .faq-item h3 {
+      margin: 0 0 0.3rem;
+      font-size: 1.3rem;
+    }
+    .faq-item p {
+      margin: 0.2rem 0 0;
+      color: #3d352a;
+    }
+
+    /* newsletter */
+    .newsletter {
+      background: #ede6dc;
+      padding: 2.5rem 2.5rem;
+      border-radius: 60px;
+      margin: 3rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .newsletter h2 {
+      margin: 0;
+      border-bottom: none;
+      font-size: 1.8rem;
+    }
+    .newsletter p {
+      margin: 0.2rem 0 0;
+      max-width: 40ch;
+    }
+    .newsletter form {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .newsletter input {
+      background: #fffcf7;
+      border: 1px solid #cbb59e;
+      padding: 0.7rem 1.2rem;
+      border-radius: 60px;
+      font-family: 'Inter', sans-serif;
+      min-width: 200px;
+    }
+    .newsletter button {
+      background: #3f2c1b;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.7rem 2rem;
+      border-radius: 60px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* footer */
+    .footer {
+      border-top: 2px solid #e3d5c6;
+      padding: 2rem 0;
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #3d352a;
+    }
+    .footer a {
+      border-bottom: none;
+      margin: 0 0.6rem;
+    }
+
+    @media (max-width: 700px) {
+      .hero { grid-template-columns: 1fr; gap: 1.5rem; }
+      .featured-wrap { grid-template-columns: 1fr; }
+      .site-header { flex-direction: column; gap: 0.6rem; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+      .brand { font-size: 1.8rem; }
+      h1 { font-size: 2.4rem; }
+      .newsletter { flex-direction: column; align-items: start; gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header -->
+  <header class="site-header">
+    <div class="brand">Ember Apron <span>Atelier</span></div>
+    <div class="nav-links">
+    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+    </div>
+  </header>
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>craft • season • nourish</h1>
+      <p>Ember Apron Atelier is a recipe archive built for home cooks who seek depth, technique, and the story behind every dish. We explore heritage grains, slow ferments, and forgotten preserves — with precision and warmth.</p>
+      <div class="hero-meta">
+        <span>🔖 400+ recipes</span>
+        <span>🧑‍🍳 technique guides</span>
+        <span>📖 seasonal stories</span>
+      </div>
+    </div>
+    <div class="hero-image" aria-label="hero: rustic kitchen table with bread and herbs"></div>
+  </section>
+
+  <!-- featured article (image as background) -->
+  <div class="featured-wrap">
+    <div class="featured-text">
+      <span class="tag" style="background: #dccfc0;">featured</span>
+      <h2>Rye & Red Fife: the revival of ancient grains</h2>
+      <div class="meta">by Margot L. · 12 min read · 26 June 2026</div>
+      <p>Rediscover the nutty, complex character of heritage grains. From sourdough starters to cracked grain porridges, we share a baker's notebook of ratios, timings, and unexpected pairings.</p>
+      <a href="#" class="read-more">read full article →</a>
+    </div>
+    <div class="featured-image" aria-label="featured: loaf of rye bread"></div>
+  </div>
+
+  <!-- beginner guides + expert resources (cards) -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
+    <div>
+      <h2 style="margin-top:0; border-bottom: none;">beginner guides</h2>
+      <div class="card"><span class="tag">starter</span><h3>sourdough in 7 days</h3><p>Build a resilient starter with our tested schedule and troubleshooting log.</p><a href="#" class="read-more">read</a></div>
+      <div class="card"><span class="tag">essential</span><h3>knife skills 101</h3><p>Julienne, brunoise, chiffonade — precise cuts that elevate every dish.</p><a href="#" class="read-more">read</a></div>
+    </div>
+    <div>
+      <h2 style="margin-top:0; border-bottom: none;">expert resources</h2>
+      <div class="card"><span class="tag">deep dive</span><h3>fermentation science</h3><p>Lacto, koji, and acetic acid: principles for controlled transformation.</p><a href="#" class="read-more">read</a></div>
+      <div class="card"><span class="tag">pantry</span><h3>salt & acid balance</h3><p>Use our interactive table to fine-tune seasoning in soups, braises, and dressings.</p><a href="#" class="read-more">read</a></div>
+    </div>
+  </div>
+
+  <!-- popular categories -->
+  <h2>popular categories</h2>
+  <div class="category-pills">
+    <a href="#">Bread & Baker’s</a>
+    <a href="#">Preserves & Pickles</a>
+    <a href="#">One-pot meals</a>
+    <a href="#">Pasta from scratch</a>
+    <a href="#">Heritage grains</a>
+    <a href="#">Dessert lab</a>
+  </div>
+
+  <!-- trending topics + latest articles (grid) -->
+  <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+    <div>
+      <h2>trending topics</h2>
+      <div class="card"><h3>miso caramel & the umami-sweet edge</h3><p>Exploring the intersection of savoury and sweet in modern pastry. Recipe inside.</p><a href="#" class="read-more">explore</a></div>
+      <div class="card"><h3>whole grain pasta: hydration & rest</h3><p>Extruded or rolled? We test hydration levels for 100% whole wheat.</p><a href="#" class="read-more">read</a></div>
+    </div>
+    <div>
+      <h2>latest articles</h2>
+      <ul style="list-style: none; padding:0;">
+        <li style="padding:0.8rem 0; border-bottom:1px solid #ede6dc;"><a href="#" style="border-bottom:none;">•  black garlic: homemade in 4 weeks</a></li>
+        <li style="padding:0.8rem 0; border-bottom:1px solid #ede6dc;"><a href="#" style="border-bottom:none;">•  sprouted grain porridge 3 ways</a></li>
+        <li style="padding:0.8rem 0; border-bottom:1px solid #ede6dc;"><a href="#" style="border-bottom:none;">•  curing egg yolks: grate over everything</a></li>
+        <li style="padding:0.8rem 0;"><a href="#" style="border-bottom:none;">•  clay pot cooking: gentle heat, bold flavor</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- in-depth tutorials + comparison table -->
+  <h2>in‑depth tutorials</h2>
+  <div class="card-grid">
+    <div class="card"><h3>laminated dough: croissant & kouign-amann</h3><p>Butter block temperatures, folding patterns, and proofing timelines.</p><a href="#" class="read-more">tutorial</a></div>
+    <div class="card"><h3>dry‑aging beef at home</h3><p>Umai bags, fridge setup, and moisture loss tracking.</p><a href="#" class="read-more">tutorial</a></div>
+    <div class="card"><h3>preserved lemons: moroccan & new‑world</h3><p>Salt, time, and spice variations.</p><a href="#" class="read-more">tutorial</a></div>
+  </div>
+
+  <!-- resource hub -->
+  <h2>resource hub</h2>
+  <ul class="resource-list">
+    <li><strong>Ingredient glossary</strong> — 120+ entries, from aleurone to xanthan</li>
+    <li><strong>Baker’s percentage calculator</strong> — hydration, preferment, yield</li>
+    <li><strong>Seasonal produce map</strong> — peak months for heirloom varieties</li>
+    <li><strong>Equipment reviews</strong> — stone mills, steam ovens, and scales</li>
+  </ul>
+
+  <!-- comparison table (example) -->
+  <div class="table-wrap">
+    <h3 style="margin-top:0.5rem;">flour protein comparison</h3>
+    <table>
+      <thead><tr><th>flour type</th><th>protein %</th><th>best for</th></tr></thead>
+      <tbody>
+        <tr><td>AP (all-purpose)</td><td>10-12%</td><td>cookies, cakes, pie dough</td></tr>
+        <tr><td>bread flour</td><td>12-14%</td><td>yeasted breads, pizza</td></tr>
+        <tr><td>whole wheat</td><td>13-15%</td><td>hearty loaves, flatbreads</td></tr>
+        <tr><td>rye (dark)</td><td>9-11%</td><td>sourdough, crispbreads</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FAQ -->
+  <h2>frequently asked questions</h2>
+  <div class="faq-item"><h3>can I substitute whole wheat for AP flour?</h3><p>Yes, but adjust hydration by 5-10% and allow longer autolyse. We have a full substitution chart in our resource hub.</p></div>
+  <div class="faq-item"><h3>what’s the best salt for preserving?</h3><p>Kosher or fine sea salt without iodine. We recommend Diamond Crystal or Maldon for brining and curing.</p></div>
+  <div class="faq-item"><h3>how do I store sourdough starter long‑term?</h3><p>Dried flakes or frozen at peak activity — we provide a step-by-step guide in the fermentation series.</p></div>
+
+  <!-- newsletter -->
+  <div class="newsletter">
+    <div><h2>the atelier letter</h2><p>weekly recipes, technique notes, and pantry wisdom. no spam.</p></div>
+    <form><input type="email" placeholder="your email" aria-label="email"><button>subscribe</button></form>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div>© 2026 Ember Apron Atelier · recipe authority</div>
+    <div>
+      <a href="#">about</a>
+      <a href="#">contact</a>
+      <a href="#">privacy</a>
+      <a href="#">archive</a>
+    </div>
+  </footer>
+
+</div><!-- container -->
+</body>
+</html>
